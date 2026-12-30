@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ratri Ika Sulfiani · Data Analyst Portfolio</title>
-<meta name="description" content="Data analyst and Informatics Engineering student: SQL, Python, Power BI, Tableau, explainable machine learning, and dashboards. Recent focus: people analytics.">
+<meta name="description" content="Data analyst and Informatics Engineering student: SQL, Python, Power BI, Tableau, explainable machine learning, and dashboards across sales, supply chain, and HR data.">
 <meta property="og:title" content="Ratri Ika Sulfiani · Data Analyst Portfolio">
-<meta property="og:description" content="People analytics, KPI/OKR dashboards, SQL, Power BI, and machine learning projects.">
+<meta property="og:description" content="Data analyst portfolio: SQL, Python, Power BI, Tableau, and machine learning projects on sales, supply chain, and HR data.">
 <meta property="og:image" content="images/people-analytics.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,6 +83,14 @@
   ul.results li{padding-left:18px;border-left:3px solid var(--stay)}
   ul.results li strong{font-family:var(--display);font-size:1.15rem;color:var(--ink)}
 
+  /* two supporting case studies with screenshots */
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:56px}
+  .case .shot{margin-bottom:22px}
+  .case .shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top}
+  .case h3{font-size:1.4rem}
+  .case .meta{color:var(--slate);font-size:.9rem;margin:6px 0 12px}
+  .case .links{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:500;font-size:.95rem;margin-top:14px}
+
   /* other projects as a ledger, not cards */
   .ledger{border-top:2px solid var(--ink)}
   .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,.9fr);gap:28px;padding:26px 0;border-bottom:1px solid var(--rule)}
@@ -114,7 +122,7 @@
 
   /* ---------- responsive ---------- */
   @media (max-width:900px){
-    .hero .wrap,.feat-grid{grid-template-columns:1fr;gap:40px}
+    .hero .wrap,.feat-grid,.pair{grid-template-columns:1fr;gap:40px}
     .hero .wrap{padding-top:48px}
     .row{grid-template-columns:1fr;gap:10px}
     .row .links{flex-direction:row;flex-wrap:wrap;gap:6px 18px}
@@ -147,13 +155,13 @@
   <div class="wrap">
     <div>
       <h1>I turn messy data into decisions teams can act on.</h1>
-      <p class="lead">Data analyst and final-year Informatics Engineering student at Universitas Negeri Surabaya. I build the full path: clean data, SQL and Python analysis, models that explain themselves, and dashboards people actually use. My recent focus is people analytics.</p>
+      <p class="lead">Data analyst and final-year Informatics Engineering student at Universitas Negeri Surabaya. I build the full path: clean data, SQL and Python analysis, models that explain themselves, and dashboards people actually use, whatever the domain: so far sales, supply chain, and HR.</p>
       <div class="actions">
         <a class="btn primary" href="Ratri_Ika_Sulfiani_CV.pdf" download>Download CV</a>
         <a class="btn" href="https://github.com/Ratriika347">GitHub</a>
         <a class="btn" href="https://linkedin.com/in/ratriika">LinkedIn</a>
       </div>
-      <p class="avail">Open to a full-time, on-site data analyst internship in Surabaya from January 2027.</p>
+      <p class="avail">Open to data analyst internships and entry-level roles from January 2027.</p>
     </div>
 
     <figure class="matrix">
@@ -203,17 +211,23 @@
 <section>
   <div class="wrap">
     <h2>Other projects</h2>
-    <div class="ledger">
-      <article class="row">
-        <div><h3>Supply Chain Intelligence System</h3><span class="when">2026</span><span class="stack">Python, Plotly Dash, scikit-learn</span></div>
-        <p>A decision-support dashboard on 180,519 order lines: K-Means customer segmentation, Apriori basket analysis, fuzzy-logic stock recommendations, and an MLP that flags late deliveries (precision 0.85). Found that 56% of customers, holding 92% of revenue, had not ordered for about 10 months.</p>
-        <div class="links"><a href="https://github.com/Ratriika347/supply-chain-intelligence-system">Code on GitHub</a></div>
-      </article>
-      <article class="row">
-        <div><h3>DataCo Supply Chain Data Warehouse</h3><span class="when">2026</span><span class="stack">PostgreSQL, Pentaho, Tableau</span></div>
-        <p>Group capstone: Pentaho ETL into a PostgreSQL star schema and a four-page Tableau dashboard. My part was checking the data. I later traced inflated figures to an ETL step that dropped decimal points and a filter that summed two years, then fixed seven KPI formulas in a revised dashboard.</p>
+    <div class="pair">
+      <article class="case">
+        <div class="shot"><img src="images/dataco-dashboard.jpg" alt="DataCo Tableau dashboard: revenue, profit, margin and orders with revenue trend, department and market charts" loading="lazy" width="1160" height="800"></div>
+        <h3>DataCo Supply Chain Data Warehouse</h3>
+        <p class="meta">Group capstone, 2026<br>PostgreSQL, Pentaho, Tableau</p>
+        <p>Pentaho ETL into a PostgreSQL star schema and a four-page Tableau dashboard. My part was checking the data. I later traced inflated figures to an ETL step that dropped decimal points and a filter that summed two years, then fixed seven KPI formulas in a revised dashboard.</p>
         <div class="links"><a href="https://public.tableau.com/app/profile/ratri.ika/viz/Dashboard_DataCo_Kelompok23-Revisi/Dashboard1">Tableau dashboard</a><a href="https://github.com/Ratriika347/dataco-supply-chain-bi">Code on GitHub</a></div>
       </article>
+      <article class="case">
+        <div class="shot"><img src="images/scis-dashboard.jpg" alt="Supply Chain Intelligence System overview page with revenue, profit, orders and late-delivery rate" loading="lazy" width="1200" height="675"></div>
+        <h3>Supply Chain Intelligence System</h3>
+        <p class="meta">Individual project, 2026<br>Python, Plotly Dash, scikit-learn</p>
+        <p>A decision-support dashboard on 180,519 order lines: K-Means customer segmentation, Apriori basket analysis, fuzzy-logic stock recommendations, and an MLP that flags late deliveries (precision 0.85). 56% of customers, holding 92% of revenue, had not ordered for about 10 months.</p>
+        <div class="links"><a href="https://github.com/Ratriika347/supply-chain-intelligence-system">Code on GitHub</a></div>
+      </article>
+    </div>
+    <div class="ledger">
       <article class="row">
         <div><h3>Superstore Sales Analysis</h3><span class="when">2026</span><span class="stack">Python, Power BI</span></div>
         <p>Asked why profit lags behind growing sales. Order lines discounted above 30% lost $125K, and five of the ten largest states run at a loss with an average discount of 34%, against 4% in profitable states.</p>
@@ -269,7 +283,7 @@
       <div><h3>BI &amp; visualization</h3><p>Power BI (DAX, Power Query, row-level security), Tableau, Plotly Dash</p></div>
       <div><h3>Data engineering</h3><p>ETL with Pentaho, data warehouse and star schema design, Spark and HDFS</p></div>
       <div><h3>Development &amp; ML</h3><p>Laravel (PHP), MySQL, TensorFlow/Keras, model explainability with SHAP and Grad-CAM</p></div>
-      <div><h3>Domains</h3><p>HR and people analytics (appraisal, KPI/OKR, attrition), supply chain and sales, data governance and privacy</p></div>
+      <div><h3>Domains</h3><p>Sales and retail, supply chain and logistics, HR and people analytics, data governance and privacy</p></div>
       <div><h3>Education</h3><p>B.Eng. Informatics Engineering, Universitas Negeri Surabaya, 2023 – present. GPA 3.88/4.00, Sidoarjo Regency Academic Achievement Scholarship.</p></div>
     </div>
   </div>
@@ -279,7 +293,7 @@
 <footer id="contact">
   <div class="wrap">
     <h2>Let's talk</h2>
-    <p>I'm looking for a data analyst internship, in people analytics or any team that runs on data. Email is the fastest way to reach me.</p>
+    <p>I'm looking for a data analyst role on any team that runs on data. Email is the fastest way to reach me.</p>
     <div class="contact">
       <a href="mailto:rratriika@gmail.com">rratriika@gmail.com</a>
       <a href="https://linkedin.com/in/ratriika">LinkedIn</a>
