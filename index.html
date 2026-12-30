@@ -119,6 +119,9 @@
   footer a{color:#fff}
   footer .contact{display:flex;flex-wrap:wrap;gap:12px 32px;font-size:1.05rem}
   footer small{display:block;margin-top:48px;color:#9AA6B8}
+  .say-hi{display:grid;grid-template-columns:112px 1fr;gap:32px;align-items:start}
+  .say-hi img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid #E6EBF2}
+  @media (max-width:560px){.say-hi{grid-template-columns:1fr;gap:20px}.say-hi img{width:88px;height:88px}}
 
   /* ---------- responsive ---------- */
   @media (max-width:900px){
@@ -155,13 +158,13 @@
   <div class="wrap">
     <div>
       <h1>I turn messy data into decisions teams can act on.</h1>
-      <p class="lead">Data analyst and final-year Informatics Engineering student at Universitas Negeri Surabaya. I build the full path: clean data, SQL and Python analysis, models that explain themselves, and dashboards people actually use, whatever the domain: so far sales, supply chain, and HR.</p>
+      <p class="lead">Data analyst and final-year Informatics Engineering student at Universitas Negeri Surabaya. I work across the full analytics workflow, from data cleaning and SQL to Python modelling and dashboards, with projects in sales, supply chain, and HR.</p>
       <div class="actions">
         <a class="btn primary" href="Ratri_Ika_Sulfiani_CV.pdf" download>Download CV</a>
         <a class="btn" href="https://github.com/Ratriika347">GitHub</a>
         <a class="btn" href="https://linkedin.com/in/ratriika">LinkedIn</a>
       </div>
-      <p class="avail">Open to data analyst internships and entry-level roles from January 2027.</p>
+      <p class="avail">Available for data analyst roles from January 2027.</p>
     </div>
 
     <figure class="matrix">
@@ -292,12 +295,17 @@
 
 <footer id="contact">
   <div class="wrap">
-    <h2>Let's talk</h2>
-    <p>I'm looking for a data analyst role on any team that runs on data. Email is the fastest way to reach me.</p>
-    <div class="contact">
-      <a href="mailto:rratriika@gmail.com">rratriika@gmail.com</a>
-      <a href="https://linkedin.com/in/ratriika">LinkedIn</a>
-      <a href="https://github.com/Ratriika347">GitHub</a>
+    <div class="say-hi">
+      <img src="images/ratri.jpg" alt="Ratri Ika Sulfiani" width="112" height="112" loading="lazy">
+      <div>
+        <h2>Let's talk</h2>
+        <p>I'm looking for a data analyst role on any team that runs on data. Email is the fastest way to reach me.</p>
+        <div class="contact">
+          <a href="mailto:rratriika@gmail.com">rratriika@gmail.com</a>
+          <a href="https://linkedin.com/in/ratriika">LinkedIn</a>
+          <a href="https://github.com/Ratriika347">GitHub</a>
+        </div>
+      </div>
     </div>
     <small>Project data is fictional (IBM HR Analytics) or synthetic. © 2026 Ratri Ika Sulfiani</small>
   </div>
