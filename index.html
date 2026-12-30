@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratri Ika Sulfiani · Data Analyst Portfolio</title>
+<meta name="description" content="Data analyst and Informatics Engineering student: SQL, Python, Power BI, Tableau, explainable machine learning, and dashboards. Recent focus: people analytics.">
+<meta property="og:title" content="Ratri Ika Sulfiani · Data Analyst Portfolio">
+<meta property="og:description" content="People analytics, KPI/OKR dashboards, SQL, Power BI, and machine learning projects.">
+<meta property="og:image" content="images/people-analytics.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ---------- tokens ---------- */
+  :root{
+    --paper:#F5F7FA;      /* cool page background */
+    --surface:#FFFFFF;
+    --ink:#1B2433;        /* text */
+    --slate:#5A6475;      /* secondary text */
+    --rule:#D9DEE6;       /* hairlines */
+    --stay:#C9D4E3;       /* employees who stayed */
+    --blue:#2F5D8A;       /* brand blue, same as the dashboards */
+    --amber:#D98E04;      /* employees who left */
+    --display:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;
+    --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --wrap:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--blue);text-underline-offset:3px}
+  a:hover{color:var(--ink)}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em}
+  h1{font-size:clamp(2.4rem,5.2vw,4rem);text-wrap:balance}
+  h2{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:28px}
+  h3{font-size:1.45rem}
+  p{margin:0 0 1em;max-width:66ch}
+  .muted{color:var(--slate)}
+
+  /* ---------- header ---------- */
+  header.top{border-bottom:1px solid var(--rule);background:var(--paper)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .brand{font-family:var(--display);font-weight:600;font-size:1.15rem;color:var(--ink);text-decoration:none}
+  nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+  nav a{color:var(--slate);text-decoration:none;font-weight:500}
+  nav a:hover{color:var(--ink)}
+
+  /* ---------- buttons ---------- */
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:1.5px solid var(--ink);border-radius:4px;
+       font-weight:600;font-size:.95rem;text-decoration:none;color:var(--ink);background:transparent}
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:var(--ink);border-color:var(--ink)}
+  .btn[aria-disabled="true"]{border-style:dashed;color:var(--slate);border-color:var(--slate);pointer-events:none}
+
+  /* ---------- hero ---------- */
+  .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:80px}
+  .hero p.lead{font-size:1.15rem;margin-top:22px;color:var(--slate)}
+  .hero .avail{margin-top:22px;font-size:.95rem;padding-left:14px;border-left:3px solid var(--amber)}
+  figure.matrix{margin:0}
+  .blocks{display:grid;grid-template-columns:1054fr 416fr;gap:18px;align-items:start}
+  .block svg{width:100%;height:auto;display:block}
+  .block .stat{font-family:var(--display);font-weight:600;font-size:2rem;line-height:1;margin-top:12px}
+  .block .stat small{display:block;font-family:var(--body);font-weight:400;font-size:.85rem;color:var(--slate);margin-top:6px;line-height:1.35}
+  .block.ot .stat{color:var(--amber)}
+  figure.matrix figcaption{margin-top:18px;font-size:.9rem;color:var(--slate);max-width:52ch}
+  .key{display:inline-block;width:10px;height:10px;vertical-align:0;margin:0 4px 0 0}
+
+  /* ---------- sections ---------- */
+  section{padding:80px 0;border-top:1px solid var(--rule)}
+  .featured{background:var(--surface)}
+  .feat-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+  .shot{border:1px solid var(--rule);border-radius:6px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(27,36,51,.45)}
+  .shot + .shot{margin-top:18px}
+  .tools{font-size:.92rem;color:var(--slate);margin:6px 0 20px}
+  ul.results{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+  ul.results li{padding-left:18px;border-left:3px solid var(--stay)}
+  ul.results li strong{font-family:var(--display);font-size:1.15rem;color:var(--ink)}
+
+  /* other projects as a ledger, not cards */
+  .ledger{border-top:2px solid var(--ink)}
+  .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,.9fr);gap:28px;padding:26px 0;border-bottom:1px solid var(--rule)}
+  .row h3{font-size:1.25rem}
+  .row .when{display:block;color:var(--slate);font-size:.9rem;margin-top:6px}
+  .row .stack{display:block;color:var(--slate);font-size:.9rem}
+  .row p{margin:0}
+  .row .links{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:.95rem}
+  .row .links span{color:var(--slate);font-weight:400}
+
+  /* experience timeline: a real sequence */
+  ol.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
+  ol.timeline li{position:relative;padding:0 0 34px 28px}
+  ol.timeline li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--blue)}
+  ol.timeline li:first-child::before{background:var(--blue)}
+  .t-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+  .t-head time{color:var(--slate);font-size:.95rem}
+  .t-org{color:var(--slate);margin:2px 0 10px}
+
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 40px}
+  .skills h3{font-size:1.1rem;margin-bottom:6px}
+  .skills p{font-size:.97rem;color:var(--slate);margin:0}
+
+  footer{background:var(--ink);color:#E6EBF2;padding:64px 0 40px}
+  footer h2{color:#fff}
+  footer a{color:#fff}
+  footer .contact{display:flex;flex-wrap:wrap;gap:12px 32px;font-size:1.05rem}
+  footer small{display:block;margin-top:48px;color:#9AA6B8}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero .wrap,.feat-grid{grid-template-columns:1fr;gap:40px}
+    .hero .wrap{padding-top:48px}
+    .row{grid-template-columns:1fr;gap:10px}
+    .row .links{flex-direction:row;flex-wrap:wrap;gap:6px 18px}
+    nav ul{gap:16px}
+  }
+  @media (max-width:560px){
+    nav{display:none}
+    body{font-size:16px}
+    section{padding:60px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Ratri Ika Sulfiani</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="border-top:0">
+  <div class="wrap">
+    <div>
+      <h1>I turn messy data into decisions teams can act on.</h1>
+      <p class="lead">Data analyst and final-year Informatics Engineering student at Universitas Negeri Surabaya. I build the full path: clean data, SQL and Python analysis, models that explain themselves, and dashboards people actually use. My recent focus is people analytics.</p>
+      <div class="actions">
+        <a class="btn primary" href="Ratri_Ika_Sulfiani_CV.pdf" download>Download CV</a>
+        <a class="btn" href="https://github.com/Ratriika347">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/ratriika">LinkedIn</a>
+      </div>
+      <p class="avail">Open to a full-time, on-site data analyst internship in Surabaya from January 2027.</p>
+    </div>
+
+    <figure class="matrix">
+      <div class="blocks">
+        <div class="block">
+          <svg id="m-no" role="img" aria-label="1,054 employees without overtime; 110 of them left (10.4%)"></svg>
+          <div class="stat">10.4%<small>left among 1,054 employees<br>without regular overtime</small></div>
+        </div>
+        <div class="block ot">
+          <svg id="m-yes" role="img" aria-label="416 employees with regular overtime; 127 of them left (30.5%)"></svg>
+          <div class="stat">30.5%<small>left among 416 employees<br>with regular overtime</small></div>
+        </div>
+      </div>
+      <figcaption>Example from my latest project: each square is one of 1,470 employees, sorted by job level and tenure. <span class="key" style="background:var(--amber)"></span>Amber squares left the company, and overtime turned out to be the strongest driver.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="featured" id="work">
+  <div class="wrap">
+    <h2>People Analytics &amp; KPI/OKR Platform</h2>
+    <div class="feat-grid">
+      <div>
+        <p>An HR analytics app that monitors employee KPIs, predicts and explains attrition, simulates retention programs in rupiah, and manages team OKRs. Each login is linked to an employee record, so managers see only their own department and individual risk scores stay with HR.</p>
+        <p class="tools">Built with Python (pandas, scikit-learn, SHAP), Plotly Dash, SQLite and SQL, and Power BI with DAX and row-level security.</p>
+        <ul class="results">
+          <li><strong>52.6%</strong> attrition among Level 1 employees who work overtime, against 16.1% company-wide.</li>
+          <li><strong>56.1%</strong> of all leavers were flagged high-risk by the model, from only 16.7% of staff (logistic regression, ROC-AUC 0.82).</li>
+          <li><strong>About 2×</strong> the projected net saving when an overtime-reduction program targets high-risk employees only.</li>
+          <li><strong>5 roles</strong> with password login, row-level security, and an access log for sensitive data.</li>
+        </ul>
+        <div class="actions">
+          <!-- Setelah deploy: ganti href="#" dengan link Render dan hapus aria-disabled -->
+          <a class="btn" href="#" aria-disabled="true">Live demo coming soon</a>
+          <a class="btn primary" href="https://github.com/Ratriika347/people-analytics-okr">View code</a>
+          <a class="btn" href="https://github.com/Ratriika347/people-analytics-okr/blob/main/docs/studi_kasus.pdf">One-page case study</a>
+          <a class="btn" href="https://github.com/Ratriika347/people-analytics-okr/blob/main/powerbi/HR_People_Analytics.pdf">Power BI report</a>
+        </div>
+      </div>
+      <div>
+        <div class="shot"><img src="images/people-analytics.jpg" alt="HR KPI dashboard: headcount, attrition by job role and tenure, overtime by job level heatmap" loading="lazy" width="1400" height="1017"></div>
+        <div class="shot"><img src="images/retention-simulation.jpg" alt="Retention what-if simulator showing employees retained, program cost and net saving" loading="lazy" width="1400" height="1600"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Other projects</h2>
+    <div class="ledger">
+      <article class="row">
+        <div><h3>Supply Chain Intelligence System</h3><span class="when">2026</span><span class="stack">Python, Plotly Dash, scikit-learn</span></div>
+        <p>A KPI dashboard for supply chain decisions: K-Means customer segmentation, Apriori basket analysis, an MLP that predicts late deliveries, and fuzzy-logic stock recommendations.</p>
+        <div class="links"><a href="https://github.com/Ratriika347">Code on GitHub</a></div>
+      </article>
+      <article class="row">
+        <div><h3>DataCo Supply Chain Data Warehouse</h3><span class="when">2026</span><span class="stack">PostgreSQL, Pentaho, Tableau</span></div>
+        <p>Staging and warehouse layers built with Pentaho ETL on a PostgreSQL star schema, plus a revenue data mart and Tableau dashboards for sales, profit, customers, and delivery. Final project of the Celerates bootcamp.</p>
+        <div class="links"><a href="https://github.com/Ratriika347">Code on GitHub</a></div>
+      </article>
+      <article class="row">
+        <div><h3>KKBox Customer Churn Prediction</h3><span class="when">2026</span><span class="stack">Spark MLlib, HDFS, MongoDB</span></div>
+        <p>A group Big Data project (5 people) predicting which music-streaming subscribers will churn, using a Spark pipeline from HDFS to MLlib models such as gradient-boosted trees.</p>
+        <div class="links"><a href="https://github.com/Ratriika347">Code on GitHub</a></div>
+      </article>
+      <article class="row">
+        <div><h3>Industrial Defect Classification (thesis)</h3><span class="when">In progress</span><span class="stack">TensorFlow/Keras, Grad-CAM</span></div>
+        <p>Compares transfer-learning CNN models on all 15 categories of the MVTec AD dataset, and uses Grad-CAM to show which image regions drive each prediction.</p>
+        <div class="links"><span>Code published after the thesis defense</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="timeline">
+      <li>
+        <div class="t-head"><h3>Statistical Partner, Economic Census 2026</h3><time>Jun – Aug 2026</time></div>
+        <p class="t-org">Badan Pusat Statistik (BPS), Sidoarjo</p>
+        <p>Collected and verified household and business data through direct interviews, following official procedures and targets.</p>
+      </li>
+      <li>
+        <div class="t-head"><h3>Data Analyst &amp; BI Bootcamp</h3><time>Mar – Jun 2026</time></div>
+        <p class="t-org">Celerates (PT Mitra Talenta Group), Jakarta</p>
+        <p>SQL data preparation, ETL with Pentaho, star schema design, and Tableau dashboards.</p>
+      </li>
+      <li>
+        <div class="t-head"><h3>MIS Programmer Intern</h3><time>Jul – Dec 2025</time></div>
+        <p class="t-org">PT Multi Spunindo Jaya Tbk, Sidoarjo</p>
+        <p>Rebuilt the quarterly performance appraisal application in Laravel and MySQL for about 350 employees across 6 buildings, linked to the HRIS. I built the employee–evaluator assignment feature, which fixed scores of up to 10 on a 1–5 scale for employees who moved between buildings, and the annual output with Head-level approval.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Data analysis</h3><p>Python (pandas, scikit-learn, SHAP), SQL (PostgreSQL, MySQL, SQLite), Excel, statistical testing</p></div>
+      <div><h3>BI &amp; visualization</h3><p>Power BI (DAX, Power Query, row-level security), Tableau, Plotly Dash</p></div>
+      <div><h3>Data engineering</h3><p>ETL with Pentaho, data warehouse and star schema design, Spark and HDFS</p></div>
+      <div><h3>Development &amp; ML</h3><p>Laravel (PHP), MySQL, TensorFlow/Keras, model explainability with SHAP and Grad-CAM</p></div>
+      <div><h3>Domains</h3><p>HR and people analytics (appraisal, KPI/OKR, attrition), supply chain and sales, data governance and privacy</p></div>
+      <div><h3>Education</h3><p>B.Eng. Informatics Engineering, Universitas Negeri Surabaya, 2023 – present. GPA 3.88/4.00, Sidoarjo Regency Academic Achievement Scholarship.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>I'm looking for a data analyst internship, in people analytics or any team that runs on data. Email is the fastest way to reach me.</p>
+    <div class="contact">
+      <a href="mailto:rratriika@gmail.com">rratriika@gmail.com</a>
+      <a href="https://linkedin.com/in/ratriika">LinkedIn</a>
+      <a href="https://github.com/Ratriika347">GitHub</a>
+    </div>
+    <small>Project data is fictional (IBM HR Analytics) or synthetic. © 2026 Ratri Ika Sulfiani</small>
+  </div>
+</footer>
+
+<script>
+  // 1,470 karyawan dari dataset, urut level jabatan & masa kerja; 1 = keluar.
+  const DATA = {
+    "m-no":  {n:1054, hex:"1c0901011501339870036710002d00a0424100000002111001060000160840800000201000002800000100000c000400408800430010200002200000c0880000000001400001000001000000100090000000100040000004202000000100000000282002000008002101002000c8040098000080c0000000000200002000000000010010"},
+    "m-yes": {n:416,  hex:"ff19dbe9bfcc2e48be9316a119354d245f127e04e009e100140088401c00802008004242100182a0210b00880802000084002044"}
+  };
+  const COLS = {"m-no":30, "m-yes":12};       // kolom dibuat proporsional supaya tinggi kedua blok sama
+  const S = 10, GAP = 3;
+  for (const [id, d] of Object.entries(DATA)) {
+    const bits = [...d.hex].map(h => parseInt(h,16).toString(2).padStart(4,"0")).join("").slice(0, d.n);
+    const cols = COLS[id], rows = Math.ceil(d.n / cols);
+    const svg = document.getElementById(id);
+    svg.setAttribute("viewBox", `0 0 ${cols*(S+GAP)-GAP} ${rows*(S+GAP)-GAP}`);
+    let out = "";
+    for (let i = 0; i < d.n; i++) {
+      const x = (i % cols) * (S+GAP), y = Math.floor(i / cols) * (S+GAP);
+      out += `<rect x="${x}" y="${y}" width="${S}" height="${S}" rx="1.5" fill="${bits[i]==="1" ? "var(--amber)" : "var(--stay)"}"/>`;
+    }
+    svg.innerHTML = out;
+  }
+</script>
+</body>
+</html>
