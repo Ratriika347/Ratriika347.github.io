@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Superstore Sales Analysis · Ratri Ika Sulfiani</title>
+<meta name="description" content="Sales of a US office-supplies retailer kept growing, but profit did not keep up. I traced where the profit goes, in Python, and built Tableau and Power BI dashboards to keep watching it.">
+<meta property="og:title" content="Superstore Sales Analysis">
+<meta property="og:description" content="Sales of a US office-supplies retailer kept growing, but profit did not keep up. I traced where the profit goes, in Python, and built Tableau and Power BI dashboards to keep watching it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html">Ratri Ika Sulfiani</a>
+  <nav><a href="../index.html#work">All projects</a></nav>
+</div></header>
+<main>
+<div class="intro"><div class="wrap">
+  <p><a href="../index.html#work">Back to all projects</a></p>
+  <h1>Superstore Sales Analysis</h1>
+  <p class="lead">Sales of a US office-supplies retailer kept growing, but profit did not keep up. I traced where the profit goes, in Python, and built Tableau and Power BI dashboards to keep watching it.</p>
+  <div class="actions"><a class="btn primary" href="https://public.tableau.com/app/profile/ratri.ika/viz/Superstore_17797177103360/Dashboard1">Open the Tableau dashboard</a><a class="btn" href="https://github.com/Ratriika347/superstore_sales_analysis">Code on GitHub</a></div>
+  <dl class="facts"><div><dt>Type</dt><dd>Individual project, 2026</dd></div><div><dt>Data</dt><dd>Sample Superstore dataset: 9,994 order lines, 2014 to 2017</dd></div><div><dt>Tools</dt><dd>Python (pandas, Matplotlib, seaborn), Tableau, Power BI</dd></div></dl>
+</div></div>
+<div class="numbers"><div class="wrap"><div class="num"><b>$2.30M</b><span>sales over four years, with $286K profit (12.5% margin)</span></div><div class="num alert"><b>−$125K</b><span>lost on order lines discounted above 30%</span></div><div class="num alert"><b>2.5%</b><span>margin on Furniture, against about 17% elsewhere</span></div><div class="num"><b>5 of 10</b><span>largest states run at a loss</span></div></div></div>
+<div class="walk" id="walk"><div class="wrap">
+  <h2>How the project went</h2>
+  <p class="hint">Pick a step, or use Previous and Next, to go through the project from the question to the recommendations.</p>
+  <ol class="steps" role="tablist" aria-label="Project steps"><li role="presentation"><button class="step-btn" role="tab" id="tab-problem" aria-controls="step-problem" aria-selected="false"><span class="dot">1</span><span class="label">Problem</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-data" aria-controls="step-data" aria-selected="false"><span class="dot">2</span><span class="label">Data</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-method" aria-controls="step-method" aria-selected="false"><span class="dot">3</span><span class="label">Method</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-results" aria-controls="step-results" aria-selected="false"><span class="dot">4</span><span class="label">Results</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-recommendations" aria-controls="step-recommendations" aria-selected="false"><span class="dot">5</span><span class="label">Recommendations</span></button></li></ol>
+  <section class="panel" id="step-problem" data-step="problem" role="tabpanel" aria-labelledby="tab-problem" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 1 of 5</p><h3>Problem</h3><p>Yearly sales rose from $484K in 2014 to $733K in 2017. On the surface the business looks healthy.</p>
+<p>But a 12.5% margin is thin for office supplies, and a growing top line can hide where money leaks out. My question was simple: <strong>sales are growing, so where is profit being lost?</strong></p>
+<p>I broke it into smaller questions: which categories, regions, and states are least profitable, which customers are worth the most, and what discounts do to profit.</p></div>
+    <div><figure><img src="../images/superstore-summary.jpg" alt="Tableau performance summary with total sales, profit, orders, discount and margin, a sales trend, and sales by segment, state, category and region" loading="lazy"><figcaption>Performance summary page of the Tableau dashboard.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-data" data-step="data" role="tabpanel" aria-labelledby="tab-data" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 2 of 5</p><h3>Data</h3><p><strong>Source:</strong> the Sample Superstore dataset: 9,994 order lines, 5,009 orders, and 793 customers from 2014 to 2017, with sales, quantity, discount, and profit per line.</p>
+<ul class="plain">
+<li>No missing values and no duplicate rows. Dates converted to proper date types.</li>
+<li><strong>1,871 lines (18.7%) have negative profit.</strong> I kept them on purpose, because they are exactly what explains the losses.</li>
+<li>Orders are counted as unique order IDs, because one order can have several product lines. Counting rows would overstate orders.</li>
+</ul></div>
+    <div><figure><img src="../images/superstore-discount.png" alt="Bar chart of total profit by discount band: profitable up to 20 percent discount, losses above" loading="lazy"><figcaption>Total profit by discount band, computed from the data.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-method" data-step="method" role="tabpanel" aria-labelledby="tab-method" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 3 of 5</p><h3>Method</h3><ul class="plain">
+<li><strong>Trend:</strong> sales and profit per month and year.</li>
+<li><strong>Products:</strong> profit and margin by category and sub-category.</li>
+<li><strong>Customers:</strong> segments, and top customers by sales compared with their profit.</li>
+<li><strong>Discounts:</strong> profit per discount band, then the same split per state and per product.</li>
+<li><strong>Geography:</strong> the ten largest states, comparing loss-making ones with profitable ones on average discount.</li>
+</ul>
+<p>The notebook exports a clean dataset for the dashboards. The Tableau version has two pages, a performance summary and a product and regional analysis, with filters for year, region, category, and segment.</p></div>
+    <div><figure><img src="../images/superstore-product.jpg" alt="Tableau product and regional analysis page with profit versus discount, profit by sub-category, top products, shipping modes and segments" loading="lazy"><figcaption>Product and regional page of the Tableau dashboard.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-results" data-step="results" role="tabpanel" aria-labelledby="tab-results" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 4 of 5</p><h3>Results</h3><ul class="plain">
+<li><strong>Deep discounts destroy profit.</strong> Lines discounted above 30% are 11.7% of all lines but lost $125K. Without them, profit would have been about $411K, 44% higher.</li>
+<li><strong>Furniture barely earns anything:</strong> a 2.5% margin, against about 17% for Technology and Office Supplies. Tables lost $17.7K and Bookcases $3.5K.</li>
+<li><strong>Discounts explain the losing states.</strong> Texas, Ohio, Pennsylvania, Illinois, and Florida, five of the ten largest states, run at a loss. Their average discount is 34.3%, against 4.0% in the profitable large states.</li>
+<li><strong>Big customers are not always good customers.</strong> The top customer by sales ($25.0K) produced a $1,981 loss.</li>
+</ul></div>
+    <div><figure><img src="../images/superstore-discount.png" alt="Bar chart of total profit by discount band" loading="lazy"><figcaption>Every band above 20% discount loses money.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-recommendations" data-step="recommendations" role="tabpanel" aria-labelledby="tab-recommendations" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 5 of 5</p><h3>Recommendations</h3><ul class="plain">
+<li><strong>Cap discounts at 20% without manager approval,</strong> starting with Furniture and the five loss-making states.</li>
+<li><strong>Stop deep discounts on Tables and Bookcases.</strong> Both are profitable at full price but lose money above a 30% discount.</li>
+<li><strong>Track margin, not just sales,</strong> by state and category in the dashboard, with discount targets for the Central region.</li>
+<li><strong>Check a large customer's margin</strong> before agreeing a special price.</li>
+</ul></div>
+    <div><figure><img src="../images/superstore-summary.jpg" alt="Tableau performance summary page" loading="lazy"><figcaption>Open the live dashboard to filter by year, region, category, and segment.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section>
+  <div class="callout" style="margin-top:36px"><strong>Limitations.</strong> Sample Superstore is a public teaching dataset, so the figures do not describe a real retailer. The analysis shows where losses sit, not proof that a discount cap alone would recover them.</div>
+</div></div>
+<div class="more"><div class="wrap">
+  <h2>More case studies</h2>
+  <ul><li><a class="card" href="people-analytics.html"><strong>People Analytics & KPI/OKR Platform</strong><span>Attrition model, retention simulation, and role-based access</span></a></li><li><a class="card" href="dataco.html"><strong>DataCo Supply Chain Data Warehouse</strong><span>ETL, star schema, and a Tableau dashboard I audited and fixed</span></a></li><li><a class="card" href="scis.html"><strong>Supply Chain Intelligence System</strong><span>Five analytics modules behind one decision-support dashboard</span></a></li><li><a class="card" href="kkbox.html"><strong>KKBox Churn Prediction</strong><span>Spark, HDFS, and MongoDB pipeline on 970,960 subscribers</span></a></li></ul>
+</div></div>
+</main>
+<footer><div class="wrap">© 2026 Ratri Ika Sulfiani · <a href="mailto:rratriika@gmail.com">rratriika@gmail.com</a> · <a href="https://github.com/Ratriika347">GitHub</a></div></footer>
+<script src="case.js"></script>
+</body>
+</html>

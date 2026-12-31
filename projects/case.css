@@ -92,7 +92,7 @@ code{font-size:.9em;background:#EEF1F5;padding:1px 5px;border-radius:3px}
 
 /* end of page */
 .more{padding:56px 0;border-top:1px solid var(--rule)}
-.more ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.more ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 .more a.card{display:block;padding:20px;border:1px solid var(--rule);border-radius:6px;background:var(--surface);text-decoration:none;color:var(--ink)}
 .more a.card:hover{border-color:var(--blue)}
 .more a.card span{display:block;color:var(--slate);font-size:.92rem;margin-top:4px}

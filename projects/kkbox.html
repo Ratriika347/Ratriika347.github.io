@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KKBox Churn Prediction with Spark · Ratri Ika Sulfiani</title>
+<meta name="description" content="Predicting which subscribers of a music-streaming service will not renew, on 970,960 users and about 250 million listening-log rows, with a pipeline from PySpark and HDFS to Spark MLlib and MongoDB.">
+<meta property="og:title" content="KKBox Churn Prediction with Spark">
+<meta property="og:description" content="Predicting which subscribers of a music-streaming service will not renew, on 970,960 users and about 250 million listening-log rows, with a pipeline from PySpark and HDFS to Spark MLlib and MongoDB.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html">Ratri Ika Sulfiani</a>
+  <nav><a href="../index.html#work">All projects</a></nav>
+</div></header>
+<main>
+<div class="intro"><div class="wrap">
+  <p><a href="../index.html#work">Back to all projects</a></p>
+  <h1>KKBox Churn Prediction with Spark</h1>
+  <p class="lead">Predicting which subscribers of a music-streaming service will not renew, on 970,960 users and about 250 million listening-log rows, with a pipeline from PySpark and HDFS to Spark MLlib and MongoDB.</p>
+  <div class="actions"><a class="btn primary" href="https://github.com/Ratriika347/kkbox-churn-prediction">Code on GitHub</a></div>
+  <dl class="facts"><div><dt>Type</dt><dd>Group project (five members), Big Data course, Universitas Negeri Surabaya, 2026</dd></div><div><dt>My role</dt><dd>Every stage: features, HDFS and Spark setup, models, MongoDB, figures</dd></div><div><dt>Tools</dt><dd>PySpark, Spark SQL, Spark MLlib, XGBoost, Hadoop HDFS, MongoDB</dd></div></dl>
+</div></div>
+<div class="numbers"><div class="wrap"><div class="num"><b>970,960</b><span>subscribers, with about 250 million listening-log rows</span></div><div class="num alert"><b>8.99%</b><span>of them churned, so the classes are very unbalanced</span></div><div class="num"><b>0.916</b><span>AUC-ROC of the best model, gradient-boosted trees</span></div><div class="num"><b>81%</b><span>of churners caught by that model on the test set</span></div></div></div>
+<div class="walk" id="walk"><div class="wrap">
+  <h2>How the project went</h2>
+  <p class="hint">Pick a step, or use Previous and Next, to go through the project from the question to the recommendations.</p>
+  <ol class="steps" role="tablist" aria-label="Project steps"><li role="presentation"><button class="step-btn" role="tab" id="tab-problem" aria-controls="step-problem" aria-selected="false"><span class="dot">1</span><span class="label">Problem</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-data" aria-controls="step-data" aria-selected="false"><span class="dot">2</span><span class="label">Data</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-method" aria-controls="step-method" aria-selected="false"><span class="dot">3</span><span class="label">Method</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-results" aria-controls="step-results" aria-selected="false"><span class="dot">4</span><span class="label">Results</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-recommendations" aria-controls="step-recommendations" aria-selected="false"><span class="dot">5</span><span class="label">Recommendations</span></button></li></ol>
+  <section class="panel" id="step-problem" data-step="problem" role="tabpanel" aria-labelledby="tab-problem" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 1 of 5</p><h3>Problem</h3><p>KKBox sells music subscriptions that renew every month or so. Every user who does not renew is lost revenue, and a retention offer only helps if it arrives before the subscription ends.</p>
+<p>The question: <strong>which users will not renew, and what gives them away?</strong></p>
+<p>The data made this a big-data problem. The raw files are about 34 GB, with around 410 million log rows, far more than pandas can handle on a laptop with 8 GB of memory. So the project also had to show a working Spark pipeline, not only a model.</p></div>
+    <div><figure><img src="../images/kkbox-architecture.png" alt="Architecture: Kaggle notebook for preprocessing, then HDFS, Spark analysis, Spark MLlib and XGBoost models, evaluation, and MongoDB" loading="lazy"><figcaption>Architecture of the pipeline, from Kaggle to HDFS, Spark, and MongoDB (labels in Indonesian).</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-data" data-step="data" role="tabpanel" aria-labelledby="tab-data" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 2 of 5</p><h3>Data</h3><p><strong>Source:</strong> the KKBox churn dataset from Kaggle (WSDM), with four tables: churn labels, member profiles, payment transactions, and daily listening logs.</p>
+<ul class="plain">
+<li><strong>970,960 labelled users</strong>, of whom 8.99% churned.</li>
+<li><strong>No leakage:</strong> only transactions and logs up to 28 February 2017 are used as features. This removed about 960,000 later transactions.</li>
+<li><strong>Every cleaning step was audited,</strong> with row counts per step: 16.26 million transactions for labelled users became 15.29 million, and 250.5 million log rows became 236.9 million valid ones.</li>
+<li><strong>Coverage checked:</strong> 99.7% of users have transactions, 88.7% a member profile, and 87.6% listening logs. Missing activity was imputed so that "no data" is never read as "new activity".</li>
+</ul>
+<p>The result is one row per user with <strong>62 features</strong> in four groups: profile, payment history, renewal behaviour, and listening activity.</p></div>
+    <div><figure><img src="../images/kkbox-scale.png" alt="Training time and accuracy for 25, 50, 75 and 100 percent of the data" loading="lazy"><figcaption>Accuracy and training time on 25% to 100% of the training data.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-method" data-step="method" role="tabpanel" aria-labelledby="tab-method" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 3 of 5</p><h3>Method</h3><ul class="plain">
+<li><strong>Preprocessing</strong> ran in a PySpark notebook on Kaggle, where the full data fits.</li>
+<li><strong>Storage:</strong> the Parquet outputs were uploaded to HDFS on a pseudo-distributed Hadoop setup in WSL2.</li>
+<li><strong>Analysis:</strong> data quality checks and six churn analyses with Spark SQL and the DataFrame API.</li>
+<li><strong>Models:</strong> five algorithms with an identical pipeline: StringIndexer and VectorAssembler, class weights for the 9% churn rate, and the same stratified 80/20 split with seed 42. AUC-PR is the main metric, because accuracy is misleading when 91% of users stay.</li>
+<li><strong>Scale test:</strong> GBT trained on 25%, 50%, 75%, and 100% of the data to see whether more data pays off.</li>
+<li><strong>MongoDB:</strong> 194,276 test-set predictions, the model metrics, and the analysis summaries are stored and queried back, for example the users with the highest churn probability.</li>
+</ul></div>
+    <div><figure><img src="../images/kkbox-models.png" alt="Bar chart comparing AUC-ROC, AUC-PR, F1 and recall for GBT, XGBoost, random forest, logistic regression and linear SVC" loading="lazy"><figcaption>The five models on the same test set.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-results" data-step="results" role="tabpanel" aria-labelledby="tab-results" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 4 of 5</p><h3>Results</h3><table class="mini"><thead><tr><th>Model</th><th>AUC-ROC</th><th>AUC-PR</th><th>Recall</th><th>Train time</th></tr></thead><tbody>
+<tr class="best"><td>Gradient-boosted trees</td><td class="n">0.916</td><td class="n">0.706</td><td class="n">0.812</td><td class="n">113 s</td></tr>
+<tr><td>XGBoost on Spark</td><td class="n">0.913</td><td class="n">0.702</td><td class="n">0.796</td><td class="n">19 s</td></tr>
+<tr><td>Random forest</td><td class="n">0.894</td><td class="n">0.639</td><td class="n">0.750</td><td class="n">167 s</td></tr>
+<tr><td>Logistic regression</td><td class="n">0.877</td><td class="n">0.614</td><td class="n">0.754</td><td class="n">33 s</td></tr>
+<tr><td>Linear SVC</td><td class="n">0.856</td><td class="n">0.549</td><td class="n">0.655</td><td class="n">49 s</td></tr>
+</tbody></table>
+<ul class="plain">
+<li><strong>Payment behaviour drives churn.</strong> With auto-renew switched off, 41.4% churn, against 4.5% with it on. After a recent cancellation the rate is 84%, and after a plan change 63%.</li>
+<li><strong>Listening matters much less:</strong> heavy and light listeners churn at almost the same rate.</li>
+<li><strong>More data adds little.</strong> GBT on 25% of the data reaches AUC-ROC 0.914, against 0.916 on all of it, in less than half the training time.</li>
+<li><strong>Precision is 0.42</strong> at the default threshold, because class weights favour catching churners over avoiding false alarms.</li>
+</ul></div>
+    <div><figure><img src="../images/kkbox-churn-factors.png" alt="Churn rate by auto-renew status, last cancellation, plan change, expiry without auto-renew, and transaction level" loading="lazy"><figcaption>Churn rate per factor against the 8.99% average (labels in Indonesian).</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-recommendations" data-step="recommendations" role="tabpanel" aria-labelledby="tab-recommendations" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 5 of 5</p><h3>Recommendations</h3><ul class="plain">
+<li><strong>Watch auto-renew.</strong> Users who switch it off are the clearest early warning; reach them before the membership expires.</li>
+<li><strong>Treat a cancellation or plan change as urgent.</strong> Most of these users leave.</li>
+<li><strong>Set the threshold by budget.</strong> At the default threshold 81% of churners are caught but only 42% of flagged users would really leave. If offers are expensive, raise the threshold to send fewer, better-targeted ones.</li>
+<li><strong>Retrain often and cheaply.</strong> XGBoost is nearly as accurate as GBT and about 6 times faster, and a 25% sample is enough, so the model can be refreshed every month.</li>
+</ul></div>
+    <div><figure><img src="../images/kkbox-features.png" alt="Top feature importances for gradient-boosted trees and random forest" loading="lazy"><figcaption>Most important features: days since the last transaction, auto-renew status, and days until expiry.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section>
+  <div class="callout" style="margin-top:36px"><strong>Limitations.</strong> The pipeline ran on one laptop in pseudo-distributed mode, not a real cluster. Code comments, logs, and figure labels are in Indonesian.</div>
+</div></div>
+<div class="more"><div class="wrap">
+  <h2>More case studies</h2>
+  <ul><li><a class="card" href="people-analytics.html"><strong>People Analytics & KPI/OKR Platform</strong><span>Attrition model, retention simulation, and role-based access</span></a></li><li><a class="card" href="dataco.html"><strong>DataCo Supply Chain Data Warehouse</strong><span>ETL, star schema, and a Tableau dashboard I audited and fixed</span></a></li><li><a class="card" href="scis.html"><strong>Supply Chain Intelligence System</strong><span>Five analytics modules behind one decision-support dashboard</span></a></li><li><a class="card" href="superstore.html"><strong>Superstore Sales Analysis</strong><span>Where a growing retailer loses its profit</span></a></li></ul>
+</div></div>
+</main>
+<footer><div class="wrap">© 2026 Ratri Ika Sulfiani · <a href="mailto:rratriika@gmail.com">rratriika@gmail.com</a> · <a href="https://github.com/Ratriika347">GitHub</a></div></footer>
+<script src="case.js"></script>
+</body>
+</html>
