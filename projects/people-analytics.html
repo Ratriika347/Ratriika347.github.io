@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>People Analytics &amp;amp; KPI/OKR Platform · Ratri Ika Sulfiani</title>
+<meta name="description" content="An HR analytics app that shows who is likely to leave and why, estimates which retention program is worth its cost, and tracks team OKRs, with each login seeing only the data its role allows.">
+<meta property="og:title" content="People Analytics &amp;amp; KPI/OKR Platform">
+<meta property="og:description" content="An HR analytics app that shows who is likely to leave and why, estimates which retention program is worth its cost, and tracks team OKRs, with each login seeing only the data its role allows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html">Ratri Ika Sulfiani</a>
+  <nav><a href="../index.html#work">All projects</a></nav>
+</div></header>
+<main>
+<div class="intro"><div class="wrap">
+  <p><a href="../index.html#work">Back to all projects</a></p>
+  <h1>People Analytics &amp; KPI/OKR Platform</h1>
+  <p class="lead">An HR analytics app that shows who is likely to leave and why, estimates which retention program is worth its cost, and tracks team OKRs, with each login seeing only the data its role allows.</p>
+  <div class="actions"><a class="btn primary" href="https://people-analytics-okr-f6fc3.containers.snapdeploy.app">Try the live demo</a><a class="btn" href="https://github.com/Ratriika347/people-analytics-okr">Code on GitHub</a><a class="btn" href="https://github.com/Ratriika347/people-analytics-okr/blob/main/powerbi/HR_People_Analytics.pdf">Power BI report (PDF)</a></div>
+  <dl class="facts"><div><dt>Type</dt><dd>Individual project, December 2026</dd></div><div><dt>Data</dt><dd>IBM HR Analytics (1,470 fictional employees) and synthetic OKR data</dd></div><div><dt>Tools</dt><dd>Python (pandas, scikit-learn, SHAP), Plotly Dash, SQLite and SQL, Power BI</dd></div></dl>
+</div></div>
+<div class="numbers"><div class="wrap"><div class="num"><b>16.1%</b><span>of 1,470 employees left the company</span></div><div class="num alert"><b>52.6%</b><span>attrition among Level 1 staff who work overtime</span></div><div class="num"><b>56.1%</b><span>of leavers were in the 16.7% the model flagged as high risk</span></div><div class="num"><b>≈2×</b><span>net saving when the overtime program targets high-risk staff only</span></div></div></div>
+<div class="walk" id="walk"><div class="wrap">
+  <h2>How the project went</h2>
+  <p class="hint">Pick a step, or use Previous and Next, to go through the project from the question to the recommendations.</p>
+  <ol class="steps" role="tablist" aria-label="Project steps"><li role="presentation"><button class="step-btn" role="tab" id="tab-problem" aria-controls="step-problem" aria-selected="false"><span class="dot">1</span><span class="label">Problem</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-data" aria-controls="step-data" aria-selected="false"><span class="dot">2</span><span class="label">Data</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-method" aria-controls="step-method" aria-selected="false"><span class="dot">3</span><span class="label">Method</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-results" aria-controls="step-results" aria-selected="false"><span class="dot">4</span><span class="label">Results</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-recommendations" aria-controls="step-recommendations" aria-selected="false"><span class="dot">5</span><span class="label">Recommendations</span></button></li></ol>
+  <section class="panel" id="step-problem" data-step="problem" role="tabpanel" aria-labelledby="tab-problem" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 1 of 5</p><h3>Problem</h3><p>HR teams usually learn that someone is leaving when the resignation letter arrives. By then the hiring and training cost is already lost.</p>
+<p>I set out to answer four questions an HR team would ask:</p>
+<ul class="plain">
+<li>What drives people to leave?</li>
+<li>Who is most at risk right now?</li>
+<li>Which retention program pays for itself, in rupiah?</li>
+<li>How are teams doing on their OKRs?</li>
+</ul>
+<p>One constraint shaped the design: individual risk scores are sensitive. Managers should see their department's picture, but only HR should see scores for named employees.</p></div>
+    <div><figure><img src="../images/people-analytics.jpg" alt="HR KPI dashboard with headcount, attrition by job role and tenure, and an overtime by job level heatmap" loading="lazy"><figcaption>The KPI tab every role can see, filtered to its own departments.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-data" data-step="data" role="tabpanel" aria-labelledby="tab-data" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 2 of 5</p><h3>Data</h3><p><strong>Employee data:</strong> the IBM HR Analytics dataset, 1,470 fictional employees with 35 columns on role, pay, tenure, satisfaction scores, overtime, and whether they left.</p>
+<p><strong>Quality checks</strong> before any analysis:</p>
+<ul class="plain">
+<li>No missing values and no duplicate employees.</li>
+<li>Range checks on every score, and logic checks such as years at the company never exceeding total working years. All passed.</li>
+<li>Three constant columns removed. Pay outliers kept, because high pay at job levels 4 and 5 is real, not an error.</li>
+</ul>
+<p><strong>Privacy:</strong> employee numbers were replaced with salted SHA-256 IDs, and sensitive fields such as pay, age, gender, and marital status are shown only for groups of five or more.</p>
+<p><strong>OKR data:</strong> company OKRs are never public, so I generated a synthetic set of objectives and key results per team and quarter.</p></div>
+    <div><figure><img src="../images/pa-overtime-level.png" alt="Heatmap of attrition rate by overtime and job level; Level 1 with overtime is highest at 52.6%" loading="lazy"><figcaption>Attrition by overtime and job level. One cell stands out: Level 1 employees who work overtime.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-method" data-step="method" role="tabpanel" aria-labelledby="tab-method" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 3 of 5</p><h3>Method</h3><p><strong>1. Exploration.</strong> Attrition rates across every factor, which surfaced overtime, early tenure, and low job level as the clearest patterns.</p>
+<p><strong>2. Model choice.</strong> I compared three models with 5-fold cross-validation and chose logistic regression. It had the best ROC-AUC and recall, and its effects are easy to explain to HR.</p>
+<table class="mini"><thead><tr><th>Model</th><th>ROC-AUC</th><th>Recall</th><th>Precision</th></tr></thead><tbody>
+<tr class="best"><td>Logistic regression</td><td class="n">0.831</td><td class="n">0.742</td><td class="n">0.373</td></tr>
+<tr><td>XGBoost</td><td class="n">0.814</td><td class="n">0.558</td><td class="n">0.534</td></tr>
+<tr><td>Random forest</td><td class="n">0.810</td><td class="n">0.326</td><td class="n">0.704</td></tr>
+</tbody></table>
+<p><strong>3. Explanation.</strong> SHAP values show which factors push each person's risk up or down.</p>
+<p><strong>4. What-if simulation.</strong> For each retention program, the app changes the participants' data (for example overtime from yes to no), re-scores them, and turns the drop in expected leavers into rupiah. I calibrated the probabilities first: the raw model expected 541 leavers against 237 real ones.</p>
+<p><strong>5. Cross-check in SQL.</strong> Twelve SQL queries (CTEs, window functions) reproduce the key numbers independently of Python.</p>
+<p><strong>6. Access control.</strong> Five roles with password login, row-level security checked on the server, and an access log for every view of individual risk scores. The Power BI version uses the same rules.</p></div>
+    <div><figure><img src="../images/pa-shap.png" alt="SHAP beeswarm plot; overtime has the largest effect on attrition risk, followed by tenure and satisfaction features" loading="lazy"><figcaption>SHAP summary: overtime has the strongest effect, followed by tenure and satisfaction.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-results" data-step="results" role="tabpanel" aria-labelledby="tab-results" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 4 of 5</p><h3>Results</h3><ul class="plain">
+<li><strong>Overtime is the strongest driver.</strong> 30.5% of employees who regularly work overtime left, against 10.4% of those who do not. For Level 1 staff with overtime it reaches 52.6%.</li>
+<li><strong>The first year is the riskiest.</strong> Attrition is 34.9% in the first year and falls to 8.1% after ten years.</li>
+<li><strong>Sales loses the most people:</strong> 20.6%, against 13.8% in R&amp;D.</li>
+<li><strong>The model prioritises well.</strong> The high-risk group is 16.7% of staff but contains 56.1% of everyone who left (test ROC-AUC 0.82). HR can focus conversations where they matter most.</li>
+</ul>
+<p class="callout">Python and SQL gave identical figures, so the two analysis paths validate each other.</p></div>
+    <div><figure><img src="../images/pa-risk.jpg" alt="Attrition risk tab showing model validation, the list of high-risk employees, and an action plan for one employee" loading="lazy"><figcaption>Risk tab as seen by an HR Business Partner, with a suggested action plan for one employee.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-recommendations" data-step="recommendations" role="tabpanel" aria-labelledby="tab-recommendations" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 5 of 5</p><h3>Recommendations</h3><ul class="plain">
+<li><strong>Target overtime reduction at high-risk employees, not everyone.</strong> In the simulation (80% coverage, Rp 40 million replacement cost per leaver), targeting only high-risk staff gives a net saving of about Rp 890 million, against Rp 421 million when offered to everyone who works overtime, with fewer participants.</li>
+<li><strong>Strengthen the first year:</strong> onboarding, check-ins, and a clear early career path, where attrition is highest.</li>
+<li><strong>Do not lead with faster promotions.</strong> The simulation shows a net loss: high cost and a small effect.</li>
+<li><strong>Use risk scores for stay interviews, never for performance decisions.</strong> The app only suggests actions the company can change (workload, satisfaction, training, pay against peers) and leaves out age, gender, marital status, and distance from home.</li>
+<li><strong>Pilot, then measure.</strong> The model shows correlation, so each program should run as a pilot and be judged on real retention.</li>
+</ul></div>
+    <div><figure><img src="../images/retention-simulation.jpg" alt="Retention what-if simulator showing employees retained, program cost and net saving" loading="lazy"><figcaption>What-if simulator: pick a program, its target group, and cost assumptions.</figcaption></figure><figure><img src="../images/pa-manager.jpg" alt="Manager view showing only aggregated risk with individual scores locked" loading="lazy"><figcaption>A manager sees only aggregates; individual scores stay with HR.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section>
+  <div class="callout" style="margin-top:36px"><strong>Limitations.</strong> The employee data is fictional and the OKR data synthetic, so the figures do not describe a real company. The model reads correlation, not cause and effect.</div>
+</div></div>
+<div class="more"><div class="wrap">
+  <h2>More case studies</h2>
+  <ul><li><a class="card" href="dataco.html"><strong>DataCo Supply Chain Data Warehouse</strong><span>ETL, star schema, and a Tableau dashboard I audited and fixed</span></a></li><li><a class="card" href="scis.html"><strong>Supply Chain Intelligence System</strong><span>Five analytics modules behind one decision-support dashboard</span></a></li></ul>
+</div></div>
+</main>
+<footer><div class="wrap">© 2026 Ratri Ika Sulfiani · <a href="mailto:rratriika@gmail.com">rratriika@gmail.com</a> · <a href="https://github.com/Ratriika347">GitHub</a></div></footer>
+<script src="case.js"></script>
+</body>
+</html>

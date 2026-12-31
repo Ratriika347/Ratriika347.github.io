@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataCo Supply Chain Data Warehouse · Ratri Ika Sulfiani</title>
+<meta name="description" content="A group capstone that built an ETL pipeline and a four-page Tableau dashboard on 180,519 supply-chain order lines. After the capstone I audited the published numbers, traced why they were wrong, and fixed them in a separate revised version.">
+<meta property="og:title" content="DataCo Supply Chain Data Warehouse">
+<meta property="og:description" content="A group capstone that built an ETL pipeline and a four-page Tableau dashboard on 180,519 supply-chain order lines. After the capstone I audited the published numbers, traced why they were wrong, and fixed them in a separate revised version.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html">Ratri Ika Sulfiani</a>
+  <nav><a href="../index.html#work">All projects</a></nav>
+</div></header>
+<main>
+<div class="intro"><div class="wrap">
+  <p><a href="../index.html#work">Back to all projects</a></p>
+  <h1>DataCo Supply Chain Data Warehouse</h1>
+  <p class="lead">A group capstone that built an ETL pipeline and a four-page Tableau dashboard on 180,519 supply-chain order lines. After the capstone I audited the published numbers, traced why they were wrong, and fixed them in a separate revised version.</p>
+  <div class="actions"><a class="btn primary" href="https://public.tableau.com/app/profile/ratri.ika/viz/Dashboard_DataCo_Kelompok23-Revisi/Dashboard1">Open the revised dashboard</a><a class="btn" href="https://github.com/Ratriika347/dataco-supply-chain-bi">Code on GitHub</a></div>
+  <dl class="facts"><div><dt>Type</dt><dd>Group capstone, Celerates Data Analyst &amp; BI bootcamp, 2026</dd></div><div><dt>My role</dt><dd>Checking the data in the pipeline; the audit and revision afterwards</dd></div><div><dt>Tools</dt><dd>Pentaho Data Integration, PostgreSQL, Tableau, Python (pandas)</dd></div></dl>
+</div></div>
+<div class="numbers"><div class="wrap"><div class="num"><b>180,519</b><span>order lines from the DataCo Smart Supply Chain dataset</span></div><div class="num"><b>4</b><span>root causes found, from the ETL step to the dashboard formulas</span></div><div class="num"><b>7</b><span>KPI formulas corrected and checked against the source data</span></div><div class="num alert"><b>54.8%</b><span>of orders arrive late, the main operational finding</span></div></div></div>
+<div class="walk" id="walk"><div class="wrap">
+  <h2>How the project went</h2>
+  <p class="hint">Pick a step, or use Previous and Next, to go through the project from the question to the recommendations.</p>
+  <ol class="steps" role="tablist" aria-label="Project steps"><li role="presentation"><button class="step-btn" role="tab" id="tab-problem" aria-controls="step-problem" aria-selected="false"><span class="dot">1</span><span class="label">Problem</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-data" aria-controls="step-data" aria-selected="false"><span class="dot">2</span><span class="label">Data</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-method" aria-controls="step-method" aria-selected="false"><span class="dot">3</span><span class="label">Method</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-results" aria-controls="step-results" aria-selected="false"><span class="dot">4</span><span class="label">Results</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-recommendations" aria-controls="step-recommendations" aria-selected="false"><span class="dot">5</span><span class="label">Recommendations</span></button></li></ol>
+  <section class="panel" id="step-problem" data-step="problem" role="tabpanel" aria-labelledby="tab-problem" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 1 of 5</p><h3>Problem</h3><p>DataCo needed one place to follow revenue, products, customers, and deliveries across markets. Our team built the pipeline and the dashboard.</p>
+<p>The first published version looked finished, but the numbers could not be true:</p>
+<ul class="plain">
+<li>Revenue of <strong>271,716 billion</strong> dollars</li>
+<li>A profit margin of <strong>105.64%</strong></li>
+<li>An average discount rate of <strong>8,221,901,203%</strong></li>
+</ul>
+<p>A dashboard with wrong numbers is worse than no dashboard, because people act on it. My question became: where exactly do the numbers go wrong, and how can they be fixed without losing the team's work?</p></div>
+    <div><figure><img src="../images/dataco-before.jpg" alt="The original Tableau dashboard showing impossible values such as revenue in hundreds of thousands of billions" loading="lazy"><figcaption>The original version, with inflated revenue and impossible percentages.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-data" data-step="data" role="tabpanel" aria-labelledby="tab-data" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 2 of 5</p><h3>Data</h3><p><strong>Source:</strong> the DataCo Smart Supply Chain dataset, 180,519 order lines from 2015 to January 2018 with orders, products, customers, markets, prices, discounts, and shipping dates.</p>
+<p><strong>Pipeline the team built:</strong></p>
+<ul class="plain">
+<li>The raw CSV is loaded into PostgreSQL, then into a staging area by metadata-driven Pentaho jobs that keep a load log.</li>
+<li>Six dimension tables (customer, date, market, orders, product, shipping) and a fact table form a star schema.</li>
+<li>A flat transaction table feeds the four Tableau pages: business overview, sales and products, customers and markets, and delivery.</li>
+</ul>
+<p>Row counts matched the source at every layer (180,519, with no duplicates), so rows were not the problem. The values inside them were.</p></div>
+    <div><figure><img src="../images/dataco-sales.jpg" alt="Revised Sales and Product Performance page in Tableau" loading="lazy"><figcaption>Sales and product page of the revised dashboard.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-method" data-step="method" role="tabpanel" aria-labelledby="tab-method" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 3 of 5</p><h3>Method</h3><p>I compared every KPI on the dashboard with the same KPI computed from the source file in pandas, then followed each gap back through the layers.</p>
+<table class="mini"><thead><tr><th>Cause</th><th>Effect</th><th>Fix</th></tr></thead><tbody>
+<tr><td>A Pentaho <em>Replace in string</em> step removed the decimal point from money and rate fields (327.75 became 32775)</td><td>All money and rate values inflated</td><td>A Python script rebuilds the fact table with the same keys and columns, taking values from the source</td></tr>
+<tr><td>The global year filter kept the selected year <em>and</em> the previous one, needed only for growth</td><td>Every KPI summed two years</td><td>Filter limited to the selected year; a separate filter for the 14 growth tiles</td></tr>
+<tr><td>Seven calculated fields had logic errors, e.g. counting orders with <code>SUM(order_id)</code></td><td>Wrong KPIs and growth arrows</td><td>Formulas corrected: <code>COUNTD</code>, growth divided by last year, quantity per order</td></tr>
+<tr><td>Number formats set to billions to fit the inflated values</td><td>Correct values showed as "0B"</td><td>Formats changed to millions and thousands</td></tr>
+</tbody></table>
+<p>I saved the fixes as a <strong>separate revised dashboard</strong>, so the team's original stays unchanged for comparison.</p></div>
+    <div><figure><img src="../images/dataco-customer.jpg" alt="Revised Customer and Market Insights page in Tableau" loading="lazy"><figcaption>Customer and market page after the fix.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-results" data-step="results" role="tabpanel" aria-labelledby="tab-results" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 4 of 5</p><h3>Results</h3><p>Checked against the source for 2016:</p>
+<table class="mini"><thead><tr><th>KPI</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><td>Revenue</td><td class="n">271,716 B</td><td class="n">$12.30M</td></tr>
+<tr><td>Profit margin</td><td class="n">105.64%</td><td class="n">10.65%</td></tr>
+<tr><td>Orders</td><td class="n">two years summed</td><td class="n">20,859</td></tr>
+<tr><td>Average order value</td><td class="n">inflated</td><td class="n">$589.86</td></tr>
+</tbody></table>
+<p>With correct numbers, the dashboard tells a clear story:</p>
+<ul class="plain">
+<li><strong>Late delivery is the main problem.</strong> 54.8% of orders arrive late. Premium options miss most often: First Class is late 95.3% of the time and Second Class 76.7%, against 38.1% for Standard Class.</li>
+<li><strong>Revenue is flat,</strong> at about $12.3M in 2015 and 2016.</li>
+<li><strong>Revenue is concentrated:</strong> Fan Shop brings 46.5%, and Europe and LATAM are the largest markets.</li>
+</ul></div>
+    <div><figure><img src="../images/dataco-delivery.jpg" alt="Revised Delivery Analysis page with late delivery rate and late deliveries by shipping mode" loading="lazy"><figcaption>Delivery page: late deliveries by shipping mode.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-recommendations" data-step="recommendations" role="tabpanel" aria-labelledby="tab-recommendations" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 5 of 5</p><h3>Recommendations</h3><p><strong>For operations</strong></p>
+<ul class="plain">
+<li>Review the delivery promise for First and Second Class. Either the scheduled days are unrealistic or the carriers cannot meet them. Customers pay more for these options, so missing them hurts most.</li>
+<li>Track the late rate per shipping mode and market every month, not only the overall rate.</li>
+</ul>
+<p><strong>For the data pipeline</strong></p>
+<ul class="plain">
+<li>Add a reconciliation check after each load that compares totals (revenue, profit, row counts) with the source and stops the job when they differ.</li>
+<li>Test calculated fields on a known month before publishing, and keep number formats based on validated ranges.</li>
+</ul>
+<p class="callout">The lesson I took away: a pipeline that runs without errors can still produce wrong data. Checking the output against the source is part of the job.</p></div>
+    <div><figure><img src="../images/dataco-dashboard.jpg" alt="Revised Business Overview page in Tableau with corrected revenue, profit and order KPIs" loading="lazy"><figcaption>Business overview after the fix. Open the live version to try the filters.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section>
+  <div class="callout" style="margin-top:36px"><strong>Limitations.</strong> The DataCo dataset is public and partly synthetic. 2018 only covers January, and the LATAM market has no data for 2016.</div>
+</div></div>
+<div class="more"><div class="wrap">
+  <h2>More case studies</h2>
+  <ul><li><a class="card" href="people-analytics.html"><strong>People Analytics & KPI/OKR Platform</strong><span>Attrition model, retention simulation, and role-based access</span></a></li><li><a class="card" href="scis.html"><strong>Supply Chain Intelligence System</strong><span>Five analytics modules behind one decision-support dashboard</span></a></li></ul>
+</div></div>
+</main>
+<footer><div class="wrap">© 2026 Ratri Ika Sulfiani · <a href="mailto:rratriika@gmail.com">rratriika@gmail.com</a> · <a href="https://github.com/Ratriika347">GitHub</a></div></footer>
+<script src="case.js"></script>
+</body>
+</html>

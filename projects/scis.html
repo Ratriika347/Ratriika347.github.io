@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supply Chain Intelligence System · Ratri Ika Sulfiani</title>
+<meta name="description" content="A decision-support dashboard on 180,519 retail order lines. Five analytics modules sit behind one Plotly Dash app: customer segmentation, basket analysis, stock recommendation, late-delivery prediction, and product search.">
+<meta property="og:title" content="Supply Chain Intelligence System">
+<meta property="og:description" content="A decision-support dashboard on 180,519 retail order lines. Five analytics modules sit behind one Plotly Dash app: customer segmentation, basket analysis, stock recommendation, late-delivery prediction, and product search.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html">Ratri Ika Sulfiani</a>
+  <nav><a href="../index.html#work">All projects</a></nav>
+</div></header>
+<main>
+<div class="intro"><div class="wrap">
+  <p><a href="../index.html#work">Back to all projects</a></p>
+  <h1>Supply Chain Intelligence System</h1>
+  <p class="lead">A decision-support dashboard on 180,519 retail order lines. Five analytics modules sit behind one Plotly Dash app: customer segmentation, basket analysis, stock recommendation, late-delivery prediction, and product search.</p>
+  <div class="actions"><a class="btn primary" href="https://github.com/Ratriika347/supply-chain-intelligence-system">Code on GitHub</a></div>
+  <dl class="facts"><div><dt>Type</dt><dd>Individual project, Celerates independent study, February to June 2026</dd></div><div><dt>Data</dt><dd>DataCo Smart Supply Chain dataset (public)</dd></div><div><dt>Tools</dt><dd>Python, scikit-learn, TensorFlow/Keras, mlxtend, scikit-fuzzy, Plotly Dash</dd></div></dl>
+</div></div>
+<div class="numbers"><div class="wrap"><div class="num"><b>20,652</b><span>customers grouped into three segments with K-Means</span></div><div class="num alert"><b>92%</b><span>of revenue comes from customers who have not ordered in about 10 months</span></div><div class="num"><b>0.85</b><span>precision of the late-delivery model on 36,104 test orders</span></div><div class="num alert"><b>54.8%</b><span>of orders delivered late</span></div></div></div>
+<div class="walk" id="walk"><div class="wrap">
+  <h2>How the project went</h2>
+  <p class="hint">Pick a step, or use Previous and Next, to go through the project from the question to the recommendations.</p>
+  <ol class="steps" role="tablist" aria-label="Project steps"><li role="presentation"><button class="step-btn" role="tab" id="tab-problem" aria-controls="step-problem" aria-selected="false"><span class="dot">1</span><span class="label">Problem</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-data" aria-controls="step-data" aria-selected="false"><span class="dot">2</span><span class="label">Data</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-method" aria-controls="step-method" aria-selected="false"><span class="dot">3</span><span class="label">Method</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-results" aria-controls="step-results" aria-selected="false"><span class="dot">4</span><span class="label">Results</span></button></li><li role="presentation"><button class="step-btn" role="tab" id="tab-recommendations" aria-controls="step-recommendations" aria-selected="false"><span class="dot">5</span><span class="label">Recommendations</span></button></li></ol>
+  <section class="panel" id="step-problem" data-step="problem" role="tabpanel" aria-labelledby="tab-problem" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 1 of 5</p><h3>Problem</h3><p>A retail supply chain with $36.8M revenue had three problems that each needed a different answer:</p>
+<ul class="plain">
+<li><strong>Customers:</strong> who is valuable, and who has gone quiet?</li>
+<li><strong>Products:</strong> which categories deserve stock priority, and what sells together?</li>
+<li><strong>Delivery:</strong> 54.8% of orders arrive late. Can risky orders be flagged when they are placed?</li>
+</ul>
+<p>Rather than five separate notebooks, I wanted one dashboard a manager could open and use without code.</p></div>
+    <div><figure><img src="../images/scis-dashboard.jpg" alt="SCIS overview page with revenue, profit, orders and late delivery rate" loading="lazy"><figcaption>Overview page with the headline KPIs.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-data" data-step="data" role="tabpanel" aria-labelledby="tab-data" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 2 of 5</p><h3>Data</h3><p><strong>Source:</strong> the DataCo Smart Supply Chain dataset, 180,519 order lines with 20,652 customers and 50 product categories.</p>
+<ul class="plain">
+<li>The first notebook runs the quality checks and prepares one processed master file.</li>
+<li>Each later notebook builds its own features: recency, frequency, and monetary value per customer; baskets per order; demand and profit per category; and order-time details for delivery prediction.</li>
+<li>A separate notebook builds a star schema (customer, date, market, product, shipping, sales) from the raw file.</li>
+</ul>
+<p>The delivery model only uses information available when the order is placed, such as shipping mode, market, quantity, and scheduled days. Anything known after shipping would leak the answer.</p></div>
+    <div><figure><img src="../images/scis-segmentation.jpg" alt="Customer segmentation page with segment distribution and RFM behaviour per segment" loading="lazy"><figcaption>Customer segmentation page.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-method" data-step="method" role="tabpanel" aria-labelledby="tab-method" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 3 of 5</p><h3>Method</h3><table class="mini"><thead><tr><th>Module</th><th>Method</th></tr></thead><tbody>
+<tr><td>Customer segmentation</td><td>RFM features and K-Means (k = 3, silhouette 0.50)</td></tr>
+<tr><td>Market basket</td><td>Apriori (support ≥ 0.5%, confidence ≥ 30%, lift &gt; 1)</td></tr>
+<tr><td>Stock recommendation</td><td>Fuzzy inference on demand and average profit, with quantile-based membership</td></tr>
+<tr><td>Late-delivery risk</td><td>MLP neural network (128-64-32, dropout 0.3)</td></tr>
+<tr><td>Product search</td><td>TF-IDF and cosine similarity</td></tr>
+</tbody></table>
+<p>Each notebook saves its model or results. The Dash app loads them, so the dashboard runs without retraining. Filters and inputs update the charts through callbacks: the stock page has sliders for demand and profit, and the delivery page scores a new order on the spot.</p></div>
+    <div><figure><img src="../images/scis-stock.jpg" alt="Stock recommendation page with fuzzy scores per category and sliders" loading="lazy"><figcaption>Stock recommendation: move the sliders and the fuzzy score updates.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-results" data-step="results" role="tabpanel" aria-labelledby="tab-results" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 4 of 5</p><h3>Results</h3><ul class="plain">
+<li><strong>Segmentation:</strong> "lost high-value" customers are 56% of customers and 92% of revenue, and their last order was about 318 days ago on average.</li>
+<li><strong>Basket analysis:</strong> 32 rules, such as golf gloves with men's footwear, but every lift is 1.11 or lower. These are weak hints, not strong bundles.</li>
+<li><strong>Stock:</strong> 16 categories get high priority, 26 medium, and 8 low.</li>
+<li><strong>Late delivery:</strong> on 36,104 held-out orders, precision is 0.85, recall 0.54, and ROC-AUC 0.73. When the model flags an order it is usually right, but it misses about half of the late ones.</li>
+</ul></div>
+    <div><figure><img src="../images/scis-late.jpg" alt="Late delivery risk page with model metrics and an input form for a new order" loading="lazy"><figcaption>Late-delivery page: enter order details to get a prediction.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section><section class="panel" id="step-recommendations" data-step="recommendations" role="tabpanel" aria-labelledby="tab-recommendations" tabindex="0">
+  <div class="panel-grid">
+    <div><p class="kicker">Step 5 of 5</p><h3>Recommendations</h3><ul class="plain">
+<li><strong>Win back high-value customers first.</strong> Most revenue sits with customers who have stopped ordering. A targeted campaign for this segment matters more than chasing new customers.</li>
+<li><strong>Use delivery flags to intervene, not to report.</strong> With 0.85 precision, flagged orders are worth a check or an upgrade. With 0.54 recall, the model cannot replace the overall late-delivery figure.</li>
+<li><strong>Stock by priority score</strong> and review the 8 low-priority categories before reordering.</li>
+<li><strong>Treat cross-sell rules as tests.</strong> With lifts this low, try a bundle as an A/B test before rolling it out.</li>
+</ul>
+<p class="callout">The project taught me to report what a model cannot do as clearly as what it can, so managers use it for the right decisions.</p></div>
+    <div><figure><img src="../images/scis-basket.jpg" alt="Market basket page with association rules and lift values" loading="lazy"><figcaption>Market basket page with the association rules.</figcaption></figure></div>
+  </div>
+  <div class="panel-nav"><button class="btn" type="button" data-go="prev">Previous step</button><button class="btn primary" type="button" data-go="next">Next step</button></div>
+</section>
+  <div class="callout" style="margin-top:36px"><strong>Limitations.</strong> The dataset is public and partly synthetic. Recency is measured from the last date in the data, so some "lost" customers may only reflect the end of the data period.</div>
+</div></div>
+<div class="more"><div class="wrap">
+  <h2>More case studies</h2>
+  <ul><li><a class="card" href="people-analytics.html"><strong>People Analytics & KPI/OKR Platform</strong><span>Attrition model, retention simulation, and role-based access</span></a></li><li><a class="card" href="dataco.html"><strong>DataCo Supply Chain Data Warehouse</strong><span>ETL, star schema, and a Tableau dashboard I audited and fixed</span></a></li></ul>
+</div></div>
+</main>
+<footer><div class="wrap">© 2026 Ratri Ika Sulfiani · <a href="mailto:rratriika@gmail.com">rratriika@gmail.com</a> · <a href="https://github.com/Ratriika347">GitHub</a></div></footer>
+<script src="case.js"></script>
+</body>
+</html>
