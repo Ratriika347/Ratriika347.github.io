@@ -103,12 +103,14 @@
 
   /* experience timeline: a real sequence */
   ol.timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--rule)}
-  ol.timeline li{position:relative;padding:0 0 34px 28px}
-  ol.timeline li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--blue)}
-  ol.timeline li:first-child::before{background:var(--blue)}
+  ol.timeline > li{position:relative;padding:0 0 34px 28px}
+  ol.timeline > li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--blue)}
+  ol.timeline > li:first-child::before{background:var(--blue)}
   .t-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
   .t-head time{color:var(--slate);font-size:.95rem}
   .t-org{color:var(--slate);margin:2px 0 10px}
+  .t-list{margin:0;padding-left:20px;max-width:66ch}
+  ol.timeline .t-list li{margin-bottom:6px;padding:0}
 
   .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px 40px}
   .skills h3{font-size:1.1rem;margin-bottom:6px}
@@ -266,9 +268,17 @@
         <p>Collected and verified household and business data through direct interviews, following official procedures and targets.</p>
       </li>
       <li>
-        <div class="t-head"><h3>Data Analyst &amp; BI Bootcamp</h3><time>Mar – Jun 2026</time></div>
-        <p class="t-org">Celerates (PT Mitra Talenta Group), Jakarta</p>
-        <p>SQL data preparation, ETL with Pentaho, star schema design, and Tableau dashboards.</p>
+        <div class="t-head"><h3>Data Analyst &amp; Business Intelligence Program</h3><time>Mar – Jun 2026</time></div>
+        <p class="t-org">Celerates Acceleration Mastery Program (CAMP) Batch 4, PT Mitra Talenta Grup, Jakarta</p>
+        <p>A 900-hour program covering the full BI workflow. Graduated with a final score of 91.36 (A).</p>
+        <ul class="t-list">
+          <li><strong>SQL</strong> in PostgreSQL and DBeaver: joins, aggregations, CTEs, query plans, and exploratory analysis of real datasets.</li>
+          <li><strong>Data warehousing and ETL</strong> with Pentaho: cleaning and standardising data, and building fact and dimension tables in a PostgreSQL warehouse.</li>
+          <li><strong>Tableau dashboards</strong> with calculated fields, parameters, and dynamic filters. My highest module score: 96.95.</li>
+          <li><strong>Analytics and communication:</strong> KPI design, root cause analysis, and storytelling decks that turn analysis into business recommendations.</li>
+          <li><strong>Data governance and project management:</strong> data quality, access, and a data catalog; project planning in Agile sprints.</li>
+          <li><strong>Team final project:</strong> a supply chain BI platform, from problem statement and ETL pipeline to Tableau dashboard and presentation. <a href="projects/dataco.html">Read the case study</a></li>
+        </ul>
       </li>
       <li>
         <div class="t-head"><h3>MIS Programmer Intern</h3><time>Jul – Dec 2025</time></div>
